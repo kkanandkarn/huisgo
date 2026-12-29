@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Cloudinary resizes and compresses the images itself.
+    loader: "custom",
+    loaderFile: "./lib/cloudinary-loader.ts",
+  },
   turbopack: {
     rules: {
       "*.css": {
